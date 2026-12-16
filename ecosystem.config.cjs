@@ -6,7 +6,7 @@ module.exports = {
     {
       name: "travelanzotune",
       script: "node_modules/next/dist/bin/next",
-      args: "start",
+      args: "start -H 127.0.0.1",
       cwd: __dirname,
       instances: 1,
       exec_mode: "fork",

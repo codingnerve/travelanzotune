@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRight, ChevronDown, ChevronRight, Phone } from "lucide-react";
-import { PHONE_DISPLAY, PHONE_HREF } from "../data/site";
+import { MAIN_PHONE, type PhoneLine } from "../data/site";
 
 export function Eyebrow({
   children,
@@ -65,20 +65,22 @@ export function CallButton({
   label,
   size = "md",
   className = "",
+  phone = MAIN_PHONE,
 }: {
   label?: string;
   size?: "md" | "lg";
   className?: string;
+  phone?: PhoneLine;
 }) {
   return (
     <a
-      href={PHONE_HREF}
+      href={phone.href}
       className={`group inline-flex items-center justify-center gap-2.5 rounded-full bg-gold-500 font-semibold text-forest-950 shadow-[0_6px_20px_rgba(212,165,55,0.35)] transition-all hover:-translate-y-0.5 hover:bg-gold-400 active:translate-y-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-300 focus-visible:ring-offset-2 ${
         size === "lg" ? "px-7 py-3.5 text-base" : "px-5 py-2.5 text-sm"
       } ${className}`}
     >
       <Phone className={size === "lg" ? "h-4.5 w-4.5" : "h-4 w-4"} />
-      <span>{label ?? `Call ${PHONE_DISPLAY}`}</span>
+      <span>{label ?? `Call ${phone.display}`}</span>
     </a>
   );
 }
@@ -152,9 +154,11 @@ export function PageHero({
 export function CallBand({
   title,
   text,
+  phone,
 }: {
   title: string;
   text: string;
+  phone?: PhoneLine;
 }) {
   return (
     <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
@@ -167,7 +171,7 @@ export function CallBand({
             <p className="mt-3 max-w-xl leading-relaxed text-cream/75">{text}</p>
           </div>
           <div className="flex flex-col items-start gap-3 lg:items-end">
-            <CallButton size="lg" />
+            <CallButton size="lg" phone={phone} />
             <span className="font-mono text-xs uppercase tracking-[0.16em] text-cream/55">
               Live concierge · 24 hours a day, 7 days a week
             </span>

@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { Info, Mail, MapPin, Phone } from "lucide-react";
 import { Logo } from "./Logo";
+import { PhoneLink, PhoneNumber } from "./PhoneContact";
 import {
   BRAND_NAME,
   COMPANY_ADDRESS_LINE1,
@@ -9,8 +10,6 @@ import {
   COMPANY_NAME,
   LEGAL_LINKS,
   NAV_ITEMS,
-  PHONE_DISPLAY,
-  PHONE_HREF,
   SLOGANS,
   SUPPORT_EMAIL,
   SUPPORT_QUICK_LINKS,
@@ -41,8 +40,7 @@ export function SiteFooter() {
 
           <div className="space-y-3 lg:col-span-3">
             <h3 className="text-sm font-semibold tracking-wide">Contact Us</h3>
-            <a
-              href={PHONE_HREF}
+            <PhoneLink
               className="flex items-center gap-3 rounded-2xl border border-gold-400/25 bg-forest-900 p-3 transition-colors hover:border-gold-400/60"
             >
               <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gold-500 text-forest-950">
@@ -52,9 +50,9 @@ export function SiteFooter() {
                 <span className="block font-mono text-[10px] uppercase tracking-wider text-cream/50">
                   24/7 Toll-Free Support
                 </span>
-                <span className="block font-mono text-base font-semibold">{PHONE_DISPLAY}</span>
+                <span className="block font-mono text-base font-semibold"><PhoneNumber /></span>
               </span>
-            </a>
+            </PhoneLink>
             <a
               href={`mailto:${SUPPORT_EMAIL}`}
               className="flex items-center gap-3 rounded-2xl border border-cream/10 bg-forest-900 p-3 transition-colors hover:border-gold-400/40"

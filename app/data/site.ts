@@ -4,8 +4,20 @@ export const SITE_URL = `https://${WEBSITE_DOMAIN}`;
 export const COMPANY_NAME = "Travelanzo Travel Tech Solutions";
 export const TAGLINE = "Turn Every Rental Drive Into a Connected Ride.";
 
-export const PHONE_DISPLAY = "(866) 320-0078";
-export const PHONE_HREF = "tel:+18663200078";
+export const PHONE_DISPLAY = "(877) 919-0003";
+export const PHONE_HREF = "tel:+18779190003";
+
+export interface PhoneLine {
+  display: string;
+  href: string;
+}
+
+export const MAIN_PHONE: PhoneLine = { display: PHONE_DISPLAY, href: PHONE_HREF };
+
+/** Dedicated line, shown everywhere on the radio services page. */
+export const RADIO_PHONE: PhoneLine = { display: "(833) 995-7771", href: "tel:+18339957771" };
+export const RADIO_SERVICES_PATH = "/radio-services";
+
 export const SUPPORT_EMAIL = `support@${WEBSITE_DOMAIN}`;
 
 export const COMPANY_ADDRESS_LINE1 = "9901 Valley Ranch Pkwy E, Ste 1030";
@@ -21,6 +33,7 @@ export interface NavItem {
 export const NAV_ITEMS: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "Satellite Radio Plans", href: "/satellite-radio" },
+  { label: "Radio Services", href: RADIO_SERVICES_PATH },
   { label: "Car Rentals", href: "/car-rentals" },
   { label: "Bundle & Save", href: "/bundle-and-save" },
   { label: "Support", href: "/support" },

@@ -5,11 +5,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, Phone, X } from "lucide-react";
 import { Logo } from "./Logo";
-import { BRAND_NAME, COMPANY_NAME, NAV_ITEMS, PHONE_DISPLAY, PHONE_HREF, SLOGANS } from "../data/site";
+import { usePhoneLine } from "./PhoneContact";
+import { BRAND_NAME, COMPANY_NAME, NAV_ITEMS, SLOGANS } from "../data/site";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const phone = usePhoneLine();
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
@@ -21,8 +23,8 @@ export function SiteHeader() {
             <span className="hidden md:inline">{SLOGANS.trust} · </span>
             Powered by <span className="font-semibold text-gold-300">{COMPANY_NAME}</span>
           </p>
-          <a href={PHONE_HREF} className="hidden shrink-0 items-center gap-1.5 font-mono font-medium hover:text-gold-300 sm:inline-flex">
-            <Phone className="h-3 w-3" /> 24/7 Care: {PHONE_DISPLAY}
+          <a href={phone.href} className="hidden shrink-0 items-center gap-1.5 font-mono font-medium hover:text-gold-300 sm:inline-flex">
+            <Phone className="h-3 w-3" /> 24/7 Care: {phone.display}
           </a>
         </div>
       </div>
@@ -42,7 +44,7 @@ export function SiteHeader() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
+                className={`whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium transition-colors ${
                   isActive(item.href)
                     ? "bg-forest-800 text-cream"
                     : "text-ink-soft hover:bg-forest-50 hover:text-forest-900"
@@ -55,16 +57,16 @@ export function SiteHeader() {
 
           <div className="flex items-center gap-2">
             <a
-              href={PHONE_HREF}
-              aria-label={`Call ${PHONE_DISPLAY}`}
-              className="inline-flex items-center gap-2 rounded-full border border-forest-800/20 bg-card p-2.5 text-sm font-semibold text-forest-900 transition-colors hover:border-forest-800 md:px-4 md:py-2"
+              href={phone.href}
+              aria-label={`Call ${phone.display}`}
+              className="inline-flex items-center gap-2 rounded-full border border-forest-800/20 bg-card p-2.5 text-sm font-semibold text-forest-900 transition-colors hover:border-forest-800 md:px-4 md:py-2 xl:p-2.5"
             >
               <Phone className="h-4 w-4 text-gold-600" />
-              <span className="hidden font-mono md:inline">{PHONE_DISPLAY}</span>
+              <span className="hidden font-mono md:inline xl:hidden">{phone.display}</span>
             </a>
             <Link
               href="/contact#request"
-              className="hidden rounded-full bg-gold-500 px-5 py-2.5 text-sm font-semibold text-forest-950 shadow-[0_4px_14px_rgba(212,165,55,0.35)] transition-all hover:-translate-y-0.5 hover:bg-gold-400 sm:inline-flex"
+              className="hidden whitespace-nowrap rounded-full bg-gold-500 px-5 py-2.5 text-sm font-semibold text-forest-950 shadow-[0_4px_14px_rgba(212,165,55,0.35)] transition-all hover:-translate-y-0.5 hover:bg-gold-400 sm:inline-flex"
             >
               Book &amp; Tune In
             </Link>

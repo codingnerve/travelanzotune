@@ -172,7 +172,7 @@ export default function SatelliteRadioPage() {
       </section>
 
       {/* Channel categories */}
-      <section className="bg-forest-50 py-20">
+      <section id="channels" className="scroll-mt-24 bg-forest-50 py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="What you'll hear"
@@ -199,7 +199,7 @@ export default function SatelliteRadioPage() {
       </section>
 
       {/* Services */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <section id="radio-care" className="scroll-mt-24 mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Radio care"
           title="Subscribe, renew, or fix it—one call does it all"

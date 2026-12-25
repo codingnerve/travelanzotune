@@ -11,7 +11,7 @@ npm run dev     # http://localhost:3000
 npm run build
 ```
 
-Brand name, phone (866) 320-0078, email, address, nav and policy links all live in `app/data/site.ts`.
+Brand name, phone (877) 919-0003, email, address, nav and policy links (plus the separate Radio Services line, (833) 995-7771) all live in `app/data/site.ts`.
 
 ## Deploy (Contabo VPS, PM2 + Nginx)
 
